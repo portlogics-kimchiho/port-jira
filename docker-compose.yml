@@ -1,0 +1,19 @@
+version: '3'
+services:
+  port-jira-postgres:
+    image: postgres:17
+    container_name: port-jira-postgres
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: jira
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data/db_data:/var/lib/postgresql/data
+  port-jira-mail:
+    image: mailhog/mailhog:latest
+    container_name: port-jira-mail
+    ports:
+      - "1025:1025"   # SMTP 수신 포트
+      - "8025:8025"   # 웹 UI
