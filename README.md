@@ -48,3 +48,13 @@
 - 실무에 적용할 수 있는 Best Practice 탐구
 
 ---
+
+## 💻 진행방식
+- 해당 repository를 포크하여 개인 저장소에 `port_jira_{이름}` 형태로 생성
+- 매주 개발 내역을 PR로 제출하여 확인
+
+---
+
+## 📄 참고 자료
+- [기능명세서](docs/%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8.md)
+- [API 문서](docs/API.md)
