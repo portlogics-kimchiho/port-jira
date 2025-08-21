@@ -91,53 +91,52 @@ VALUES
 
 
 -- 프로젝트 1 이슈 20개
-INSERT INTO issues (project_id, issue_number, type, status, priority, title, description, reporter_id, assignee_id, story_points, reported_at, start_date, due_date, end_date)
+INSERT INTO issues (project_id, issue_number, type, status, priority, title, description, reporter_id, assignee_id, story_points, start_date, due_date, end_date)
 VALUES
-    (1, 1, 'TASK', 'TODO', 'HIGH', '물류센터 재고 관리 시스템 설계', '실시간 재고 파악 기능 설계', 1, 4, 5, now(), NULL, now() + interval '7 day', NULL),
-    (1, 2, 'BUG', 'IN_PROGRESS', 'CRITICAL', '입고 처리 지연 버그 수정', '입고 처리 시 지연 발생', 2, 5, 3, now() - interval '2 day', now() - interval '1 day', now() + interval '3 day', NULL),
-    (1, 3, 'STORY', 'IN_REVIEW', 'MEDIUM', '자동 배차 알고리즘 개선', '배차 효율성 개선', 1, 6, 8, now() - interval '5 day', now() - interval '3 day', now() + interval '2 day', NULL),
-    (1, 4, 'TASK', 'QA_TEST', 'HIGH', '운송 추적 기능 QA', 'GPS 추적 모듈 QA 진행', 4, 7, 5, now() - interval '7 day', now() - interval '6 day', now() + interval '1 day', NULL),
-    (1, 5, 'TASK', 'DONE', 'LOW', 'DB 인덱스 최적화', '쿼리 속도 개선 완료', 2, 8, 2, now() - interval '10 day', now() - interval '9 day', now() - interval '3 day', now() - interval '3 day'),
-    (1, 6, 'TASK', 'TODO', 'MEDIUM', '물류센터 CCTV 모니터링 시스템 검토', 'AI 기반 모니터링 가능성 조사', 1, 9, 3, now(), NULL, now() + interval '5 day', NULL),
-    (1, 7, 'BUG', 'IN_PROGRESS', 'HIGH', '배송 경로 최적화 오류 수정', '경로 계산 시 누락 문제', 2, 10, 4, now() - interval '1 day', now(), now() + interval '4 day', NULL),
-    (1, 8, 'STORY', 'IN_REVIEW', 'MEDIUM', '차량 IoT 센서 연동', '차량 위치/상태 데이터 수집 기능', 4, 11, 6, now() - interval '4 day', now() - interval '2 day', now() + interval '3 day', NULL),
-    (1, 9, 'TASK', 'QA_TEST', 'HIGH', '실시간 알림 서비스 QA', '배송 지연 알림 기능 QA 진행', 1, 12, 5, now() - interval '6 day', now() - interval '5 day', now() + interval '1 day', NULL),
-    (1, 10, 'TASK', 'DONE', 'LOW', '테이블 파티셔닝 적용', '대규모 데이터 성능 최적화 완료', 2, 13, 2, now() - interval '12 day', now() - interval '11 day', now() - interval '5 day', now() - interval '5 day'),
-    (1, 11, 'TASK', 'TODO', 'MEDIUM', '창고 로봇 연동 검토', '로봇 API 연동 방안 조사', 1, 14, 3, now(), NULL, now() + interval '6 day', NULL),
-    (1, 12, 'BUG', 'IN_PROGRESS', 'CRITICAL', '출고 지연 버그 수정', '출고 처리 시 시간초과 오류', 2, 15, 4, now() - interval '2 day', now() - interval '1 day', now() + interval '3 day', NULL),
-    (1, 13, 'STORY', 'IN_REVIEW', 'HIGH', '배송 ETA 알고리즘 개선', 'ETA 계산 정확도 향상', 4, 16, 5, now() - interval '7 day', now() - interval '4 day', now() + interval '2 day', NULL),
-    (1, 14, 'TASK', 'QA_TEST', 'MEDIUM', '물류 앱 푸시 알림 QA', '안드로이드/iOS 동시 QA', 1, 17, 3, now() - interval '5 day', now() - interval '4 day', now() + interval '1 day', NULL),
-    (1, 15, 'TASK', 'DONE', 'LOW', 'ETL 파이프라인 로그 개선', '모니터링 로그 추가 완료', 2, 18, 2, now() - interval '8 day', now() - interval '7 day', now() - interval '2 day', now() - interval '2 day'),
-    (1, 16, 'TASK', 'TODO', 'MEDIUM', 'API Gateway 성능 테스트', '성능 부하 테스트 계획', 1, 19, 3, now(), NULL, now() + interval '7 day', NULL),
-    (1, 17, 'BUG', 'IN_PROGRESS', 'CRITICAL', 'MQTT 메시지 누락 버그 수정', '센서 데이터 누락 발생', 2, 20, 5, now() - interval '1 day', now(), now() + interval '4 day', NULL),
-    (1, 18, 'STORY', 'IN_REVIEW', 'HIGH', '블록체인 기반 추적 PoC', '블록체인 활용 가능성 검토', 4, 6, 6, now() - interval '6 day', now() - interval '3 day', now() + interval '2 day', NULL),
-    (1, 19, 'TASK', 'QA_TEST', 'MEDIUM', '통합 모니터링 대시보드 QA', 'Grafana 대시보드 QA 진행', 1, 7, 4, now() - interval '5 day', now() - interval '4 day', now() + interval '1 day', NULL),
-    (1, 20, 'TASK', 'DONE', 'LOW', '테스트 데이터 마스킹 적용', '개인정보 보호 처리 완료', 2, 8, 2, now() - interval '9 day', now() - interval '8 day', now() - interval '2 day', now() - interval '2 day');
+    (1, 1, 'TASK', 'TODO', 'HIGH', '물류센터 재고 관리 시스템 설계', '실시간 재고 파악 기능 설계', 1, 4, 5, NULL, now() + interval '7 day', NULL),
+    (1, 2, 'BUG', 'IN_PROGRESS', 'CRITICAL', '입고 처리 지연 버그 수정', '입고 처리 시 지연 발생', 2, 5, 3, now() - interval '1 day', now() + interval '3 day', NULL),
+    (1, 3, 'STORY', 'IN_REVIEW', 'MEDIUM', '자동 배차 알고리즘 개선', '배차 효율성 개선', 1, 6, 8, now() - interval '3 day', now() + interval '2 day', NULL),
+    (1, 4, 'TASK', 'QA_TEST', 'HIGH', '운송 추적 기능 QA', 'GPS 추적 모듈 QA 진행', 4, 7, 5, now() - interval '6 day', now() + interval '1 day', NULL),
+    (1, 5, 'TASK', 'DONE', 'LOW', 'DB 인덱스 최적화', '쿼리 속도 개선 완료', 2, 8, 2, now() - interval '9 day', now() - interval '3 day', now() - interval '3 day'),
+    (1, 6, 'TASK', 'TODO', 'MEDIUM', '물류센터 CCTV 모니터링 시스템 검토', 'AI 기반 모니터링 가능성 조사', 1, 9, 3, NULL, now() + interval '5 day', NULL),
+    (1, 7, 'BUG', 'IN_PROGRESS', 'HIGH', '배송 경로 최적화 오류 수정', '경로 계산 시 누락 문제', 2, 10, 4, now(), now() + interval '4 day', NULL),
+    (1, 8, 'STORY', 'IN_REVIEW', 'MEDIUM', '차량 IoT 센서 연동', '차량 위치/상태 데이터 수집 기능', 4, 11, 6, now() - interval '2 day', now() + interval '3 day', NULL),
+    (1, 9, 'TASK', 'QA_TEST', 'HIGH', '실시간 알림 서비스 QA', '배송 지연 알림 기능 QA 진행', 1, 12, 5, now() - interval '5 day', now() + interval '1 day', NULL),
+    (1, 10, 'TASK', 'DONE', 'LOW', '테이블 파티셔닝 적용', '대규모 데이터 성능 최적화 완료', 2, 13, 2, now() - interval '11 day', now() - interval '5 day', now() - interval '5 day'),
+    (1, 11, 'TASK', 'TODO', 'MEDIUM', '창고 로봇 연동 검토', '로봇 API 연동 방안 조사', 1, 14, 3, NULL, now() + interval '6 day', NULL),
+    (1, 12, 'BUG', 'IN_PROGRESS', 'CRITICAL', '출고 지연 버그 수정', '출고 처리 시 시간초과 오류', 2, 15, 4, now() - interval '1 day', now() + interval '3 day', NULL),
+    (1, 13, 'STORY', 'IN_REVIEW', 'HIGH', '배송 ETA 알고리즘 개선', 'ETA 계산 정확도 향상', 4, 16, 5, now() - interval '4 day', now() + interval '2 day', NULL),
+    (1, 14, 'TASK', 'QA_TEST', 'MEDIUM', '물류 앱 푸시 알림 QA', '안드로이드/iOS 동시 QA', 1, 17, 3, now() - interval '4 day', now() + interval '1 day', NULL),
+    (1, 15, 'TASK', 'DONE', 'LOW', 'ETL 파이프라인 로그 개선', '모니터링 로그 추가 완료', 2, 18, 2, now() - interval '7 day', now() - interval '2 day', now() - interval '2 day'),
+    (1, 16, 'TASK', 'TODO', 'MEDIUM', 'API Gateway 성능 테스트', '성능 부하 테스트 계획', 1, 19, 3, NULL, now() + interval '7 day', NULL),
+    (1, 17, 'BUG', 'IN_PROGRESS', 'CRITICAL', 'MQTT 메시지 누락 버그 수정', '센서 데이터 누락 발생', 2, 20, 5, now(), now() + interval '4 day', NULL),
+    (1, 18, 'STORY', 'IN_REVIEW', 'HIGH', '블록체인 기반 추적 PoC', '블록체인 활용 가능성 검토', 4, 6, 6, now() - interval '3 day', now() + interval '2 day', NULL),
+    (1, 19, 'TASK', 'QA_TEST', 'MEDIUM', '통합 모니터링 대시보드 QA', 'Grafana 대시보드 QA 진행', 1, 7, 4, now() - interval '4 day', now() + interval '1 day', NULL),
+    (1, 20, 'TASK', 'DONE', 'LOW', '테스트 데이터 마스킹 적용', '개인정보 보호 처리 완료', 2, 8, 2, now() - interval '8 day', now() - interval '2 day', now() - interval '2 day');
 
 -- 프로젝트 2 이슈 20개
-INSERT INTO issues (project_id, issue_number, type, status, priority, title, description, reporter_id, assignee_id, story_points, reported_at, start_date, due_date, end_date)
+INSERT INTO issues (project_id, issue_number, type, status, priority, title, description, reporter_id, assignee_id, story_points, start_date, due_date, end_date)
 VALUES
-    (2, 1, 'TASK', 'TODO', 'HIGH', '환자 포털 UX 개선', '로그인 및 진료 이력 화면 개선', 3, 26, 5, now(), NULL, now() + interval '10 day', NULL),
-    (2, 2, 'BUG', 'IN_PROGRESS', 'CRITICAL', '심박수 데이터 누락 수정', '웨어러블 기기 연동 문제 해결', 3, 27, 3, now() - interval '2 day', now() - interval '1 day', now() + interval '5 day', NULL),
-    (2, 3, 'STORY', 'DONE', 'MEDIUM', 'AI 진단 추천 기능 릴리즈', '의료 데이터 기반 진단 추천', 3, 28, 8, now() - interval '15 day', now() - interval '12 day', now() - interval '2 day', now() - interval '2 day'),
-    (2, 4, 'TASK', 'TODO', 'LOW', '의료 데이터 암호화 모듈 검토', '환자 데이터 암호화 조사', 29, NULL, 3, now(), NULL, now() + interval '14 day', NULL),
-    (2, 5, 'TASK', 'IN_PROGRESS', 'HIGH', '모바일 앱 다크모드 지원', '환자 포털 앱 다크모드 구현', 3, 30, 5, now() - interval '3 day', now() - interval '1 day', now() + interval '7 day', NULL),
-    (2, 6, 'TASK', 'TODO', 'MEDIUM', '원격진료 예약 시스템 설계', '예약 프로세스 설계 검토', 26, 31, 5, now(), NULL, now() + interval '12 day', NULL),
-    (2, 7, 'BUG', 'IN_PROGRESS', 'HIGH', '혈압 데이터 동기화 오류 수정', 'IoT 혈압계 연동 버그', 3, 32, 3, now() - interval '2 day', now() - interval '1 day', now() + interval '4 day', NULL),
-    (2, 8, 'STORY', 'DONE', 'MEDIUM', '환자 커뮤니티 기능 개발', '포럼형 환자 커뮤니티 1차 완료', 26, 33, 6, now() - interval '10 day', now() - interval '8 day', now() - interval '3 day', now() - interval '3 day'),
-    (2, 9, 'TASK', 'TODO', 'LOW', '헬스케어 지표 리포트 기획', '정기 리포트 설계안 작성', 28, NULL, 2, now(), NULL, now() + interval '15 day', NULL),
-    (2, 10, 'TASK', 'IN_PROGRESS', 'HIGH', '데이터 레이크 구축', '의료 데이터 통합 저장소 구축', 3, 34, 5, now() - interval '5 day', now() - interval '3 day', now() + interval '5 day', NULL),
-    (2, 11, 'BUG', 'TODO', 'CRITICAL', '환자 앱 알림 미수신 오류', 'FCM 알림 누락 현상 조사', 26, 35, 4, now(), NULL, now() + interval '7 day', NULL),
-    (2, 12, 'STORY', 'DONE', 'HIGH', '환자 프로필 확장 기능', '건강 이력 입력 기능 확장', 3, 36, 7, now() - interval '14 day', now() - interval '10 day', now() - interval '2 day', now() - interval '2 day'),
-    (2, 13, 'TASK', 'IN_PROGRESS', 'MEDIUM', '의료 영상 업로드 기능', 'X-ray, MRI 데이터 업로드', 27, 37, 5, now() - interval '2 day', now() - interval '1 day', now() + interval '6 day', NULL),
-    (2, 14, 'BUG', 'TODO', 'HIGH', '로그인 세션 만료 버그', '세션이 비정상적으로 짧음', 26, 38, 3, now(), NULL, now() + interval '4 day', NULL),
-    (2, 15, 'TASK', 'DONE', 'LOW', 'CI/CD 파이프라인 구성', '자동 배포 환경 구성 완료', 3, 39, 4, now() - interval '20 day', now() - interval '15 day', now() - interval '5 day', now() - interval '5 day'),
-    (2, 16, 'TASK', 'TODO', 'MEDIUM', '데이터 백업 정책 수립', '주기적 백업 설계 검토', 28, NULL, 2, now(), NULL, now() + interval '9 day', NULL),
-    (2, 17, 'BUG', 'IN_PROGRESS', 'CRITICAL', '의료기기 API 응답 지연', '응답 시간 10초 이상 지연', 3, 40, 5, now() - interval '3 day', now() - interval '2 day', now() + interval '5 day', NULL),
-    (2, 18, 'STORY', 'DONE', 'HIGH', '의료진 대시보드 개발', '의사 전용 관리 대시보드 완료', 27, 41, 8, now() - interval '12 day', now() - interval '8 day', now() - interval '2 day', now() - interval '2 day'),
-    (2, 19, 'TASK', 'TODO', 'LOW', '의료 데이터 거버넌스 문서화', '표준 운영 규정 작성', 26, NULL, 3, now(), NULL, now() + interval '20 day', NULL),
-    (2, 20, 'TASK', 'IN_PROGRESS', 'HIGH', '모바일 앱 성능 최적화', '앱 로딩 속도 개선', 3, 42, 5, now() - interval '4 day', now() - interval '2 day', now() + interval '5 day', NULL);
-
+    (2, 1, 'TASK', 'TODO', 'HIGH', '환자 포털 UX 개선', '로그인 및 진료 이력 화면 개선', 3, 26, 5, NULL, now() + interval '10 day', NULL),
+    (2, 2, 'BUG', 'IN_PROGRESS', 'CRITICAL', '심박수 데이터 누락 수정', '웨어러블 기기 연동 문제 해결', 3, 27, 3, now() - interval '1 day', now() + interval '5 day', NULL),
+    (2, 3, 'STORY', 'DONE', 'MEDIUM', 'AI 진단 추천 기능 릴리즈', '의료 데이터 기반 진단 추천', 3, 28, 8, now() - interval '12 day', now() - interval '2 day', now() - interval '2 day'),
+    (2, 4, 'TASK', 'TODO', 'LOW', '의료 데이터 암호화 모듈 검토', '환자 데이터 암호화 조사', 29, NULL, 3, NULL, now() + interval '14 day', NULL),
+    (2, 5, 'TASK', 'IN_PROGRESS', 'HIGH', '모바일 앱 다크모드 지원', '환자 포털 앱 다크모드 구현', 3, 30, 5, now() - interval '1 day', now() + interval '7 day', NULL),
+    (2, 6, 'TASK', 'TODO', 'MEDIUM', '원격진료 예약 시스템 설계', '예약 프로세스 설계 검토', 26, 31, 5, NULL, now() + interval '12 day', NULL),
+    (2, 7, 'BUG', 'IN_PROGRESS', 'HIGH', '혈압 데이터 동기화 오류 수정', 'IoT 혈압계 연동 버그', 3, 32, 3, now() - interval '1 day', now() + interval '4 day', NULL),
+    (2, 8, 'STORY', 'DONE', 'MEDIUM', '환자 커뮤니티 기능 개발', '포럼형 환자 커뮤니티 1차 완료', 26, 33, 6, now() - interval '8 day', now() - interval '3 day', now() - interval '3 day'),
+    (2, 9, 'TASK', 'TODO', 'LOW', '헬스케어 지표 리포트 기획', '정기 리포트 설계안 작성', 28, NULL, 2, NULL, now() + interval '15 day', NULL),
+    (2, 10, 'TASK', 'IN_PROGRESS', 'HIGH', '데이터 레이크 구축', '의료 데이터 통합 저장소 구축', 3, 34, 5, now() - interval '3 day', now() + interval '5 day', NULL),
+    (2, 11, 'BUG', 'TODO', 'CRITICAL', '환자 앱 알림 미수신 오류', 'FCM 알림 누락 현상 조사', 26, 35, 4, NULL, now() + interval '7 day', NULL),
+    (2, 12, 'STORY', 'DONE', 'HIGH', '환자 프로필 확장 기능', '건강 이력 입력 기능 확장', 3, 36, 7, now() - interval '10 day', now() - interval '2 day', now() - interval '2 day'),
+    (2, 13, 'TASK', 'IN_PROGRESS', 'MEDIUM', '의료 영상 업로드 기능', 'X-ray, MRI 데이터 업로드', 27, 37, 5, now() - interval '1 day', now() + interval '6 day', NULL),
+    (2, 14, 'BUG', 'TODO', 'HIGH', '로그인 세션 만료 버그', '세션이 비정상적으로 짧음', 26, 38, 3, NULL, now() + interval '4 day', NULL),
+    (2, 15, 'TASK', 'DONE', 'LOW', 'CI/CD 파이프라인 구성', '자동 배포 환경 구성 완료', 3, 39, 4, now() - interval '15 day', now() - interval '5 day', now() - interval '5 day'),
+    (2, 16, 'TASK', 'TODO', 'MEDIUM', '데이터 백업 정책 수립', '주기적 백업 설계 검토', 28, NULL, 2, NULL, now() + interval '9 day', NULL),
+    (2, 17, 'BUG', 'IN_PROGRESS', 'CRITICAL', '의료기기 API 응답 지연', '응답 시간 10초 이상 지연', 3, 40, 5, now() - interval '2 day', now() + interval '5 day', NULL),
+    (2, 18, 'STORY', 'DONE', 'HIGH', '의료진 대시보드 개발', '의사 전용 관리 대시보드 완료', 27, 41, 8, now() - interval '8 day', now() - interval '2 day', now() - interval '2 day'),
+    (2, 19, 'TASK', 'TODO', 'LOW', '의료 데이터 거버넌스 문서화', '표준 운영 규정 작성', 26, NULL, 3, NULL, now() + interval '20 day', NULL),
+    (2, 20, 'TASK', 'IN_PROGRESS', 'HIGH', '모바일 앱 성능 최적화', '앱 로딩 속도 개선', 3, 42, 5, now() - interval '2 day', now() + interval '5 day', NULL);
 
 -- 프로젝트 1: 차세대 물류 혁신
 INSERT INTO labels (project_id, name, color)

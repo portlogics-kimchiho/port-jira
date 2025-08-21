@@ -217,3 +217,77 @@ CREATE TABLE issue_field_changes
 
 -- 조회 편의를 위한 보조 인덱스(선택)
 CREATE INDEX idx_ifc_field ON issue_field_changes (field_name);
+
+
+CREATE TABLE notifications
+(
+    id             BIGSERIAL PRIMARY KEY,
+
+    -- 알림 근거(가능하면 이벤트에 FK로 고정)
+    issue_event_id BIGINT REFERENCES issue_events (id) ON UPDATE CASCADE ON DELETE CASCADE,
+
+    -- 이슈 외 리소스도 다뤄야 하면(옵션) 주제 스냅샷 필드 제공
+    subject_type   VARCHAR(32),           -- 'ISSUE','COMMENT','SPRINT' 등 (옵션)
+    subject_id     BIGINT,                -- (옵션)
+
+    -- 표시용 스냅샷
+    type           VARCHAR(32)  NOT NULL, -- 'COMMENT_ADDED','MENTION','STATUS_CHANGED' 등
+    title          VARCHAR(200) NOT NULL,
+    body           TEXT,
+    link_url       VARCHAR(300),
+    meta           JSONB,
+
+    -- 컨텍스트
+    project_id     BIGINT REFERENCES projects (id) ON UPDATE CASCADE ON DELETE CASCADE,
+    actor_id       BIGINT       REFERENCES users (id) ON UPDATE CASCADE ON DELETE SET NULL,
+
+    created_at     TIMESTAMP(3) NOT NULL DEFAULT now(),
+    updated_at     TIMESTAMP(3) NOT NULL DEFAULT now(),
+
+    -- 동일 알림 재생성 방지(옵션)
+    dedupe_key     VARCHAR(128),
+    CONSTRAINT uk_notifications_dedupe UNIQUE (dedupe_key)
+);
+
+CREATE INDEX idx_notifications_project ON notifications (project_id);
+CREATE INDEX idx_notifications_type ON notifications (type);
+CREATE INDEX idx_notifications_event ON notifications (issue_event_id);
+
+
+CREATE TABLE notification_receivers
+(
+    id               BIGSERIAL PRIMARY KEY,
+
+    notification_id  BIGINT       NOT NULL REFERENCES notifications (id) ON UPDATE CASCADE ON DELETE CASCADE,
+    recipient_id     BIGINT       NOT NULL REFERENCES users (id) ON UPDATE CASCADE ON DELETE CASCADE,
+
+    -- 사용자별 정렬/페이지 기준
+    notified_at      TIMESTAMP(3) NOT NULL DEFAULT now(),
+
+    -- 사용자별 상태
+    seen_at          TIMESTAMP(3),
+    read_at          TIMESTAMP(3),
+    archived_at      TIMESTAMP(3),
+    deleted_at       TIMESTAMP(3),
+
+    -- 롤업(merge)용 키: 같은 사용자에게 같은 주제/유형은 한 줄로 병합
+    -- 예시: 'ISSUE:123:COMMENT_ADDED' 또는 'MENTION:ISSUE:123'
+    rollup_group_key VARCHAR(160) NOT NULL,
+
+    UNIQUE (notification_id, recipient_id)
+);
+
+-- 사용자 인박스(무한스크롤/키셋)
+CREATE INDEX idx_nr_inbox
+    ON notification_receivers (recipient_id, notified_at DESC, id DESC)
+    WHERE deleted_at IS NULL;
+
+-- 미독 배지
+CREATE INDEX idx_nr_unread
+    ON notification_receivers (recipient_id, read_at)
+    WHERE read_at IS NULL AND deleted_at IS NULL;
+
+-- 롤업 병합을 위한 고유키(사용자별로 동일 그룹은 한 줄)
+CREATE UNIQUE INDEX uk_nr_rollup_live
+    ON notification_receivers (recipient_id, rollup_group_key)
+    WHERE deleted_at IS NULL;
