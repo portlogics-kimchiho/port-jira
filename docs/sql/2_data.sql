@@ -208,8 +208,8 @@ SELECT
         WHEN 'DONE'         THEN '작업/배포 완료했습니다. 추가 이슈 있으면 댓글 주세요.'
         ELSE '상태 확인 중입니다.'
         END AS body,
-    COALESCE(i.start_date, i.reported_at, i.created_at) + (random() * interval '12 hours'),
-    COALESCE(i.start_date, i.reported_at, i.created_at) + (random() * interval '12 hours')
+    COALESCE(i.start_date,  i.created_at) + (random() * interval '12 hours'),
+    COALESCE(i.start_date,  i.created_at) + (random() * interval '12 hours')
 FROM issues i
          JOIN LATERAL (
     SELECT user_id
@@ -230,8 +230,8 @@ SELECT
         WHEN 'STORY' THEN '요건 범위 재확인했고, 세부 태스크로 쪼갰습니다. 진행 일정 공유드릴게요.'
         ELSE             '스크린샷/재현 절차 첨부했습니다. 검토 부탁드립니다.'
         END AS body,
-    COALESCE(i.start_date, i.reported_at, i.created_at) + (interval '1 day') + (random() * interval '8 hours'),
-    COALESCE(i.start_date, i.reported_at, i.created_at) + (interval '1 day') + (random() * interval '8 hours')
+    COALESCE(i.start_date,  i.created_at) + (interval '1 day') + (random() * interval '8 hours'),
+    COALESCE(i.start_date,  i.created_at) + (interval '1 day') + (random() * interval '8 hours')
 FROM issues i
          JOIN LATERAL (
     SELECT user_id
@@ -256,8 +256,8 @@ SELECT
         WHEN 'DONE'         THEN '릴리즈 노트에 반영 완료했습니다. 모니터링 중 특이사항 없습니다.'
         ELSE '추가 확인 사항 정리해서 공유드리겠습니다.'
         END AS body,
-    COALESCE(i.start_date, i.reported_at, i.created_at) + (interval '2 days') + (random() * interval '8 hours'),
-    COALESCE(i.start_date, i.reported_at, i.created_at) + (interval '2 days') + (random() * interval '8 hours')
+    COALESCE(i.start_date,  i.created_at) + (interval '2 days') + (random() * interval '8 hours'),
+    COALESCE(i.start_date,  i.created_at) + (interval '2 days') + (random() * interval '8 hours')
 FROM issues i
          JOIN LATERAL (
     SELECT user_id
