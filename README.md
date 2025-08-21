@@ -55,6 +55,16 @@
 
 ---
 
+## 📦 기술 스택
+- **언어** : Kotlin (JAVA 21)
+- **프레임워크** : Spring Boot 3.5.4, JPA, Querydsl
+- **데이터베이스** : Postgresql 17 (개발), H2 (테스트)
+- **테스트** : JUnit5, Mockk
+- **빌드 도구** : Gradle
+
+---
+
 ## 📄 참고 자료
 - [기능명세서](docs/%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8.md)
 - [API 문서](docs/API.md)
+- ![ERD](docs/erd.png)
