@@ -13,13 +13,6 @@ spring:
       idle-timeout: 600000
       max-lifetime: 1800000
       keepalive-time: 300000
-  jpa:
-    hibernate:
-      ddl-auto: update
-    properties:
-      hibernate:
-        format_sql: true
-    open-in-view: false
   mail:
     host: localhost
     port: 1025
@@ -37,5 +30,5 @@ spring:
 
 logging:
   level:
-    org.hibernate.SQL: info
-    org.hibernate.orm.jdbc.bind: info
+    org.jetbrains.exposed.sql: DEBUG
+    org.jetbrains.exposed.sql.statements: TRACE

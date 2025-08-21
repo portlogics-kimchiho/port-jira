@@ -1,10 +1,9 @@
 plugins {
-    kotlin("jvm") version "1.9.25"
-    kotlin("plugin.spring") version "1.9.25"
+    kotlin("jvm") version "2.2.10"
+    kotlin("plugin.spring") version "2.2.10"
     id("org.springframework.boot") version "3.5.4"
     id("io.spring.dependency-management") version "1.1.7"
-    kotlin("plugin.jpa") version "1.9.25"
-    kotlin("kapt") version "1.9.25"
+    kotlin("kapt") version "2.2.10"
     id("jacoco")
 }
 
@@ -21,7 +20,6 @@ subprojects {
     apply(plugin = "kotlin-spring")
     apply(plugin = "org.springframework.boot")
     apply(plugin = "io.spring.dependency-management")
-    apply(plugin = "kotlin-jpa")
     apply(plugin = "kotlin-kapt")
     apply(plugin = "jacoco")
 
@@ -36,38 +34,35 @@ subprojects {
     }
 
     dependencies {
-        implementation("org.jetbrains.kotlin:kotlin-reflect")
+        // Spring
+        implementation("org.springframework.boot:spring-boot-starter-web")
+        implementation("org.springframework.boot:spring-boot-starter-actuator")
+        implementation("org.springframework.boot:spring-boot-starter-jdbc") // DataSource/Hikari 포함
+        implementation("org.springframework.boot:spring-boot-starter-validation")
 
-        implementation("com.fasterxml.jackson.core:jackson-databind")
-        implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
+        // Kotlin & Jackson
+        implementation("org.jetbrains.kotlin:kotlin-reflect")
+        implementation("com.fasterxml.jackson.module:jackson-module-kotlin") // Kotlin 지원
+
+        // Exposed
+        implementation("org.jetbrains.exposed:exposed-core:1.0.0-beta-5")
+        implementation("org.jetbrains.exposed:exposed-jdbc:1.0.0-beta-5")
+        implementation("org.jetbrains.exposed:exposed-kotlin-datetime:1.0.0-beta-5")
+        implementation("org.jetbrains.exposed:exposed-dao:1.0.0-beta-5")
+
+        // DB Driver
+        runtimeOnly("org.postgresql:postgresql:42.7.3")
+
+        // 유틸 (사용 시에만)
+        implementation("org.modelmapper:modelmapper:3.2.2")
 
         annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
 
-        // query dsl
-        implementation("com.querydsl:querydsl-jpa:5.1.0:jakarta")
-        kapt("com.querydsl:querydsl-apt:5.1.0:jakarta")
-        kapt("jakarta.annotation:jakarta.annotation-api")
-        kapt("jakarta.persistence:jakarta.persistence-api")
-
+        // Test
         testImplementation("org.springframework.boot:spring-boot-starter-test")
-        testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
-        testImplementation("org.testcontainers:junit-jupiter")
-        testRuntimeOnly("org.junit.platform:junit-platform-launcher")
         testImplementation("com.h2database:h2")
         testImplementation("io.mockk:mockk:1.13.5")
         testImplementation("com.ninja-squad:springmockk:4.0.2")
-    }
-
-    kotlin {
-        compilerOptions {
-            freeCompilerArgs.addAll("-Xjsr305=strict")
-        }
-    }
-
-    allOpen {
-        annotation("jakarta.persistence.Entity")
-        annotation("jakarta.persistence.MappedSuperclass")
-        annotation("jakarta.persistence.Embeddable")
     }
 
     tasks.withType<Test> {
