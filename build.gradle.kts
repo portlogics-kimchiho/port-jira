@@ -39,12 +39,19 @@ subprojects {
         implementation("org.springframework.boot:spring-boot-starter-actuator")
         implementation("org.springframework.boot:spring-boot-starter-jdbc") // DataSource/Hikari 포함
         implementation("org.springframework.boot:spring-boot-starter-validation")
+        implementation("org.springframework.boot:spring-boot-starter-security")
+
+        // JWT (io.jsonwebtoken)
+        implementation("io.jsonwebtoken:jjwt-api:0.11.5")
+        runtimeOnly("io.jsonwebtoken:jjwt-impl:0.11.5")
+        runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.11.5")
 
         // Kotlin & Jackson
         implementation("org.jetbrains.kotlin:kotlin-reflect")
         implementation("com.fasterxml.jackson.module:jackson-module-kotlin") // Kotlin 지원
 
         // Exposed
+        implementation("org.jetbrains.exposed:exposed-spring-boot-starter:1.0.0-beta-5")
         implementation("org.jetbrains.exposed:exposed-core:1.0.0-beta-5")
         implementation("org.jetbrains.exposed:exposed-jdbc:1.0.0-beta-5")
         implementation("org.jetbrains.exposed:exposed-kotlin-datetime:1.0.0-beta-5")
