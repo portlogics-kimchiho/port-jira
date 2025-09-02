@@ -4,7 +4,7 @@ import com.portlogics.app.user.domain.User
 import com.portlogics.app.user.domain.UserRole
 import org.jetbrains.exposed.v1.core.ResultRow
 
-fun ResultRow.toUser(roles: Set<UserRolesTable>): User =
+fun ResultRow.toUser(roles: Set<String>): User =
     User(
         id = this[UsersTable.id].value,
         email = this[UsersTable.email],
@@ -12,5 +12,5 @@ fun ResultRow.toUser(roles: Set<UserRolesTable>): User =
         nickname = this[UsersTable.nickname],
         createdAt = this[UsersTable.createdAt],
         updatedAt = this[UsersTable.updatedAt],
-        roles = roles.map { UserRole.valueOf(it.role.toString()) }.toSet(),
+        roles = roles.map { UserRole.valueOf(it) }.toSet(),
     )

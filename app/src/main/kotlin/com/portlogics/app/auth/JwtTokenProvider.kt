@@ -1,5 +1,6 @@
 package com.portlogics.app.auth
 
+import com.portlogics.app.user.domain.UserRole
 import io.jsonwebtoken.Jwts
 import io.jsonwebtoken.SignatureAlgorithm
 import io.jsonwebtoken.security.Keys
@@ -15,17 +16,17 @@ class JwtTokenProvider(
 
     fun createAccessToken(
         subject: String,
-        roles: Set<String>,
+        roles: Set<UserRole>,
     ): String = createToken(subject, roles, accessTokenValidityMs)
 
     fun createRefreshToken(
         subject: String,
-        roles: Set<String>,
+        roles: Set<UserRole>,
     ): String = createToken(subject, roles, refreshTokenValidityMs)
 
     private fun createToken(
         subject: String,
-        roles: Set<String>,
+        roles: Set<UserRole>,
         validityMs: Long,
     ): String {
         val now = Date()
@@ -48,7 +49,7 @@ class JwtTokenProvider(
             .parseClaimsJws(token)
             .body.subject
 
-    fun getRoles(token: String): Set<String> {
+    fun getRoles(token: String): Set<UserRole> {
         val s =
             Jwts
                 .parserBuilder()
@@ -56,6 +57,10 @@ class JwtTokenProvider(
                 .build()
                 .parseClaimsJws(token)
                 .body["roles"] as? String ?: ""
-        return s.split(",").filter { it.isNotBlank() }.toSet()
+        return s
+            .split(",")
+            .filter { it.isNotBlank() }
+            .map { UserRole.valueOf(it) }
+            .toSet()
     }
 }
