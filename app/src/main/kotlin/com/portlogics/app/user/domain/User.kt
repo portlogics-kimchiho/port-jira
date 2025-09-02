@@ -9,7 +9,7 @@ data class User(
     val nickname: String,
     val createdAt: LocalDateTime? = null,
     val updatedAt: LocalDateTime? = null,
-    val roles: Set<String> = setOf("ROLE_USER"),
+    val roles: Set<UserRole> = setOf(UserRole.ROLE_USER),
 ) {
     fun changeNickname(newNickname: String): User = this.copy(nickname = newNickname)
 }
