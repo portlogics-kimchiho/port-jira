@@ -1,8 +1,8 @@
 package com.portlogics.app.config
 
-import com.portlogics.app.auth.CustomUserDetailsService
-import com.portlogics.app.auth.JwtAuthenticationFilter
-import com.portlogics.app.auth.JwtTokenProvider
+import com.portlogics.app.auth.application.service.impl.CustomUserDetailsServiceImpl
+import com.portlogics.app.auth.infra.config.JwtAuthenticationFilter
+import com.portlogics.app.auth.infra.config.JwtTokenProvider
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.security.authentication.AuthenticationManager
@@ -17,7 +17,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 class SecurityConfig(
-    private val userDetailsService: CustomUserDetailsService,
+    private val userDetailsService: CustomUserDetailsServiceImpl,
 ) {
     @Bean
     fun passwordEncoder(): PasswordEncoder = BCryptPasswordEncoder()

@@ -13,7 +13,6 @@ import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.springframework.stereotype.Repository
 import org.springframework.transaction.annotation.Transactional
 
-@Transactional
 @Repository
 class UserRepositoryImpl : UserRepository {
     override fun save(user: User): User {

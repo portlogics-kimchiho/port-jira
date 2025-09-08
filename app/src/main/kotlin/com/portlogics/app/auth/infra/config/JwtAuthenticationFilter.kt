@@ -1,5 +1,6 @@
-package com.portlogics.app.auth
+package com.portlogics.app.auth.infra.config
 
+import com.portlogics.app.auth.application.service.impl.CustomUserDetailsServiceImpl
 import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
@@ -10,7 +11,7 @@ import org.springframework.web.filter.OncePerRequestFilter
 
 class JwtAuthenticationFilter(
     private val jwtTokenProvider: JwtTokenProvider,
-    private val userDetailsService: CustomUserDetailsService,
+    private val userDetailsService: CustomUserDetailsServiceImpl,
 ) : OncePerRequestFilter() {
     override fun doFilterInternal(
         req: HttpServletRequest,

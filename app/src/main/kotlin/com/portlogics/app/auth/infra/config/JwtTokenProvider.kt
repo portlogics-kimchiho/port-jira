@@ -1,4 +1,4 @@
-package com.portlogics.app.auth
+package com.portlogics.app.auth.infra.config
 
 import com.portlogics.app.user.domain.UserRole
 import io.jsonwebtoken.Jwts

@@ -1,9 +1,9 @@
 package com.portlogics.app.auth.api.controller
 
-import com.portlogics.app.auth.CustomUserDetailsService
-import com.portlogics.app.auth.JwtTokenProvider
 import com.portlogics.app.auth.api.request.LoginRequest
 import com.portlogics.app.auth.api.response.LoginResponse
+import com.portlogics.app.auth.application.service.impl.CustomUserDetailsServiceImpl
+import com.portlogics.app.auth.infra.config.JwtTokenProvider
 import com.portlogics.app.user.domain.UserRole
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController
 @RestController
 @RequestMapping("/api/auth")
 class AuthController(
-    private val userDetailsService: CustomUserDetailsService,
+    private val userDetailsService: CustomUserDetailsServiceImpl,
     private val jwtTokenProvider: JwtTokenProvider,
 ) {
     @PostMapping("/login")

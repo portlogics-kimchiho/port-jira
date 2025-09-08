@@ -1,4 +1,4 @@
-package com.portlogics.app.auth
+package com.portlogics.app.auth.application.service
 
 import com.portlogics.app.user.domain.User
 import org.springframework.security.core.GrantedAuthority
