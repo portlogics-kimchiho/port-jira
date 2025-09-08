@@ -1,18 +1,54 @@
-INSERT INTO users (email, name, nickname)
-SELECT
-    -- 이메일: 영문자 6자리 + 숫자 2자리
-    lower(substring(md5(random()::text) for 6) || generate_series || '@example.com') AS email,
-
-    -- 한국 이름: 성 + 이름
-    (ARRAY['김','이','박','최','정','조','강','윤','임','한'])[floor(random()*10)+1] ||
-    (ARRAY['민수','지훈','서연','현우','도윤','지은','예린','하준','수빈','시우','유진','하늘','지원','태현','연우','주원'])[floor(random()*16)+1]
-    AS name,
-
-    -- 닉네임: 한국어 랜덤 (형용사 + 명사 조합)
-    (ARRAY['작은','귀여운','푸른','빨간','달콤한','깊은','밝은','즐거운','행복한','순한'])[floor(random()*10)+1] ||
-    (ARRAY['별','달','꽃','바람','강아지','고양이','나무','하늘','구름','햇살'])[floor(random()*10)+1]
-    AS nickname
-FROM generate_series(1,50);
+INSERT INTO users (email, name, nickname) VALUES
+                                              ('user01@example.com', '김민수', '작은별'),
+                                              ('user02@example.com', '이지훈', '귀여운달'),
+                                              ('user03@example.com', '박서연', '푸른꽃'),
+                                              ('user04@example.com', '최현우', '빨간바람'),
+                                              ('user05@example.com', '정도윤', '달콤한강아지'),
+                                              ('user06@example.com', '조지은', '깊은고양이'),
+                                              ('user07@example.com', '강예린', '밝은나무'),
+                                              ('user08@example.com', '윤하준', '즐거운하늘'),
+                                              ('user09@example.com', '임수빈', '행복한구름'),
+                                              ('user10@example.com', '한시우', '순한햇살'),
+                                              ('user11@example.com', '황유진', '미운과자'),
+                                              ('user12@example.com', '김하늘', '어린봄'),
+                                              ('user13@example.com', '이지원', '순진한여름'),
+                                              ('user14@example.com', '박태현', '어리석은가을'),
+                                              ('user15@example.com', '최연우', '사랑스러운겨울'),
+                                              ('user16@example.com', '정주원', '파랑춤'),
+                                              ('user17@example.com', '조기', '초록메아리'),
+                                              ('user18@example.com', '강치', '작은바보'),
+                                              ('user19@example.com', '윤종', '귀여운어린이'),
+                                              ('user20@example.com', '임민수', '푸른아기'),
+                                              ('user21@example.com', '한지훈', '빨간가'),
+                                              ('user22@example.com', '황서연', '달콤한나'),
+                                              ('user23@example.com', '김현우', '깊은다'),
+                                              ('user24@example.com', '이지은', '밝은바람'),
+                                              ('user25@example.com', '박예린', '즐거운꽃'),
+                                              ('user26@example.com', '최하준', '행복한달'),
+                                              ('user27@example.com', '정수빈', '순한별'),
+                                              ('user28@example.com', '조시우', '미운나무'),
+                                              ('user29@example.com', '강유진', '어린구름'),
+                                              ('user30@example.com', '윤하늘', '순진한햇살'),
+                                              ('user31@example.com', '임지원', '어리석은강아지'),
+                                              ('user32@example.com', '한태현', '사랑스러운고양이'),
+                                              ('user33@example.com', '황연우', '파랑별'),
+                                              ('user34@example.com', '김주원', '초록달'),
+                                              ('user35@example.com', '이지훈', '작은꽃'),
+                                              ('user36@example.com', '박서연', '귀여운바람'),
+                                              ('user37@example.com', '최현우', '푸른강아지'),
+                                              ('user38@example.com', '정도윤', '빨간고양이'),
+                                              ('user39@example.com', '조지은', '달콤한나무'),
+                                              ('user40@example.com', '강예린', '깊은하늘'),
+                                              ('user41@example.com', '윤하준', '밝은구름'),
+                                              ('user42@example.com', '임수빈', '즐거운햇살'),
+                                              ('user43@example.com', '한시우', '행복한과자'),
+                                              ('user44@example.com', '황유진', '순한봄'),
+                                              ('user45@example.com', '김하늘', '미운여름'),
+                                              ('user46@example.com', '이지원', '어린가을'),
+                                              ('user47@example.com', '박태현', '순진한겨울'),
+                                              ('user48@example.com', '최연우', '어리석은춤'),
+                                              ('user49@example.com', '정주원', '사랑스러운메아리'),
+                                              ('user50@example.com', '조기', '파랑바보');
 
 -- 관리자 3명
 INSERT INTO user_roles (user_id, role)
@@ -270,8 +306,7 @@ FROM issues i
 WHERE (i.issue_number % 5) = 0;
 
 insert into issue_watchers (issue_id, user_id)
-select id, reporter_id from issues
+select id, reporter_id from issues where reporter_id is not null
 union all
-select id, assignee_id from issues
+select id, assignee_id from issues where assignee_id is not null
 ;
-

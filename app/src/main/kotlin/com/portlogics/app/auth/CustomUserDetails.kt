@@ -12,7 +12,11 @@ class CustomUserDetails(
 
     override fun getPassword() = ""
 
-    override fun getAuthorities(): MutableCollection<out GrantedAuthority> = user.roles.map { SimpleGrantedAuthority(it) }.toMutableList()
+    override fun getAuthorities(): MutableCollection<out GrantedAuthority> =
+        user.roles
+            .map {
+                SimpleGrantedAuthority(it.toString())
+            }.toMutableList()
 
     override fun isAccountNonExpired() = true
 

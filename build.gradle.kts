@@ -37,12 +37,9 @@ subprojects {
         // Spring
         implementation("org.springframework.boot:spring-boot-starter-web")
         implementation("org.springframework.boot:spring-boot-starter-actuator")
-        implementation("org.springframework.boot:spring-boot-starter-jdbc") // DataSource/Hikari 포함
+        implementation("org.springframework.boot:spring-boot-starter-jdbc")
         implementation("org.springframework.boot:spring-boot-starter-validation")
         implementation("org.springframework.boot:spring-boot-starter-security")
-
-        // Flyway
-        implementation("org.flywaydb:flyway-core")
 
         // JWT (io.jsonwebtoken)
         implementation("io.jsonwebtoken:jjwt-api:0.11.5")
@@ -59,6 +56,8 @@ subprojects {
         implementation("org.jetbrains.exposed:exposed-jdbc:1.0.0-beta-5")
         implementation("org.jetbrains.exposed:exposed-kotlin-datetime:1.0.0-beta-5")
         implementation("org.jetbrains.exposed:exposed-dao:1.0.0-beta-5")
+
+        implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.12")
 
         // DB Driver
         runtimeOnly("org.postgresql:postgresql:42.7.3")
