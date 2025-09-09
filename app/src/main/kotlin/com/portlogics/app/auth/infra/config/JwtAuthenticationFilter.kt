@@ -28,7 +28,6 @@ class JwtAuthenticationFilter(
                 auth.details = WebAuthenticationDetailsSource().buildDetails(req)
                 SecurityContextHolder.getContext().authentication = auth
             } catch (_: Exception) {
-                // 토큰 오류시 그냥 통과 -> 최종 인가 시점에 401
             }
         }
         chain.doFilter(req, res)

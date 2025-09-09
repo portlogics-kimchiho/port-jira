@@ -39,5 +39,4 @@ spring:
 
 logging:
   level:
-    org.jetbrains.exposed.sql: DEBUG
-    org.jetbrains.exposed.sql.statements: TRACE
+    Exposed: DEBUG

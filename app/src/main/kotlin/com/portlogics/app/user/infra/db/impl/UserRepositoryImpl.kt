@@ -8,19 +8,45 @@ import com.portlogics.app.user.infra.db.toUser
 import org.apache.catalina.realm.UserDatabaseRealm.getRoles
 import org.jetbrains.exposed.v1.core.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.v1.core.innerJoin
+import org.jetbrains.exposed.v1.jdbc.insert
+import org.jetbrains.exposed.v1.jdbc.insertAndGetId
 import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.springframework.stereotype.Repository
 import org.springframework.transaction.annotation.Transactional
+import java.nio.file.Files.copy
 
 @Repository
 class UserRepositoryImpl : UserRepository {
     override fun save(user: User): User {
-        TODO("Not yet implemented")
+        val newUserId: Long =
+            UsersTable
+                .insertAndGetId {
+                    it[nickname] = user.nickname
+                    it[email] = user.email
+                    it[name] = user.name
+                }.value
+
+        user.roles.forEach { roleValue ->
+            UserRolesTable.insert {
+                it[userId] = newUserId
+                it[role] = roleValue
+            }
+        }
+
+        return user.copy(id = newUserId)
     }
 
     override fun findById(id: Long): User? {
-        TODO("Not yet implemented")
+        val rows =
+            UsersTable
+                .innerJoin(UserRolesTable, { UsersTable.id }, { UserRolesTable.userId })
+                .selectAll()
+                .where(UsersTable.id.eq(id))
+                .toList()
+        if (rows.isEmpty()) return null
+        val roles = rows.map { it[UserRolesTable.role].toString() }.toSet()
+        return rows.first().toUser(roles)
     }
 
     override fun findByEmail(email: String): User? {
@@ -35,11 +61,6 @@ class UserRepositoryImpl : UserRepository {
         return rows.first().toUser(roles)
     }
 
-    override fun existsByEmail(email: String): Boolean {
-        TODO("Not yet implemented")
-    }
-
-    override fun existsByNickname(nickname: String): Boolean {
-        TODO("Not yet implemented")
-    }
+    override fun existsByNickname(nickname: String): Boolean =
+        UsersTable.select(UsersTable.id).where(UsersTable.nickname.eq(nickname)).count() > 0
 }
