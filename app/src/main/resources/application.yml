@@ -30,6 +30,15 @@ spring:
             enable: false
             ssl:
               enable: false
+  flyway:
+    enabled: true
+    url: jdbc:postgresql://localhost:5432/jira
+    user: user
+    password: password
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+    validate-on-migrate: true
 
 
 logging:

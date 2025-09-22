@@ -68,10 +68,21 @@ subprojects {
         annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
 
         // Test
-        testImplementation("org.springframework.boot:spring-boot-starter-test")
+        // SpringBoot test
+        testImplementation("org.springframework.boot:spring-boot-starter-test") {
+            exclude(group = "org.junit.vintage")
+        }
         testImplementation("com.h2database:h2")
-        testImplementation("io.mockk:mockk:1.13.5")
         testImplementation("com.ninja-squad:springmockk:4.0.2")
+
+        // Kotest core
+        testImplementation("io.kotest:kotest-runner-junit5:6.0.3")
+        testImplementation("io.kotest:kotest-assertions-core:6.0.3")
+        testImplementation("io.kotest:kotest-assertions-json:6.0.3")
+        testImplementation("io.kotest:kotest-assertions-ktor:6.0.3")
+
+        // Kotest Spring extension
+        testImplementation("io.kotest:kotest-extensions-spring:6.0.3")
     }
 
     tasks.withType<Test> {
