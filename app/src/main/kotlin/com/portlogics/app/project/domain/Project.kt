@@ -1,9 +1,9 @@
 package com.portlogics.app.project.domain
 
-import kotlinx.datetime.LocalDateTime
+import java.time.LocalDateTime
 
 data class Project(
-    val id: Long? = null,
+    val id: ProjectId? = null,
     val key: String,
     val name: String,
     val description: String? = null,

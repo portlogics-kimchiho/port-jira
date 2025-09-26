@@ -1,13 +1,13 @@
 package com.portlogics.app.user.presentation.web.mapper.impl
 
 import com.portlogics.app.user.application.dto.view.UserView
-import com.portlogics.app.user.presentation.web.mapper.UserMapper
-import com.portlogics.app.user.presentation.web.dto.request.UserResponse
+import com.portlogics.app.user.presentation.web.mapper.UserResponseMapper
+import com.portlogics.app.user.presentation.web.dto.response.UserResponse
 import org.springframework.stereotype.Component
 
 @Component
-class UserMapperImpl : UserMapper {
-    override fun toUserResponses(userView: UserView): UserResponse {
+class UserResponseMapperImpl : UserResponseMapper {
+    override fun toUserResponse(userView: UserView): UserResponse {
         return UserResponse(
             id = userView.id,
             name = userView.name,

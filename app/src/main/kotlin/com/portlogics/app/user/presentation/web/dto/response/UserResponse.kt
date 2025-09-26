@@ -1,4 +1,4 @@
-package com.portlogics.app.user.presentation.web.dto.request
+package com.portlogics.app.user.presentation.web.dto.response
 
 import io.swagger.v3.oas.annotations.media.Schema
 

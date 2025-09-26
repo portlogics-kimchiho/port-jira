@@ -3,7 +3,7 @@ package com.portlogics.app.user.domain
 import kotlinx.datetime.LocalDateTime
 
 data class User(
-    val id: Long? = null,
+    val id: UserId? = null,
     val email: String,
     val name: String,
     val nickname: String,
